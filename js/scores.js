@@ -14,7 +14,7 @@ function getScores() {
     }
 }
 
-function saveScore(nombre, categoria, puntaje, maximo = 20) {
+function saveScore(nombre, categoria, puntaje, maximo = 15) {
     const scores = getScores();
     const entry = {
         id: Date.now() + Math.random().toString(36).slice(2, 8),
