@@ -32,7 +32,7 @@ if (!$input) {
 $nombre    = trim(substr($input['nombre']    ?? 'Anónimo', 0, 100));
 $categoria = trim(substr($input['categoria'] ?? 'General', 0, 50));
 $puntaje   = max(0, (int)($input['puntaje'] ?? 0));
-$maximo    = max(1, (int)($input['maximo']  ?? 20));
+$maximo    = max(1, (int)($input['maximo']  ?? 15));
 
 try {
     $dsn = "mysql:host={$config['host']};dbname={$config['dbname']};charset={$config['charset']}";
