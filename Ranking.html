@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking de Puntajes - QuizBomb</title>
+    <style>
+        body {
+            background: radial-gradient(circle at center, #0b1d3a 0%, #050b14 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            box-sizing: border-box;
+        }
+
+        .menu-card {
+            background: linear-gradient(135deg, #0b1d3a 0%, #060e1d 100%);
+            border: 5px solid #ffde00;
+            border-radius: 30px;
+            padding: 35px 30px;
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 222, 0, 0.5);
+            box-sizing: border-box;
+        }
+
+        h1 {
+            margin: 0 0 8px 0;
+            color: #ffde00;
+            font-size: 2.4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .subtitle {
+            color: #ccc;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 25px;
+            width: 100%;
+        }
+
+        .filters select, .filters button {
+            background: linear-gradient(135deg, #112a52 0%, #0b1d3a 100%);
+            color: #fff;
+            border: 2px solid #ffde00;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .filters button:hover {
+            background: linear-gradient(135deg, #e60000 0%, #a30000 100%);
+            border-color: #fff;
+        }
+
+        .filters button.danger {
+            border-color: #ff6666;
+            color: #ffaaaa;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 3px solid #ffde00;
+            box-shadow: 0 0 20px rgba(255, 222, 0, 0.25);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #0a1628;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 222, 0, 0.25);
+        }
+
+        th {
+            background: linear-gradient(135deg, #e60000 0%, #a30000 100%);
+            color: #ffde00;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(17, 42, 82, 0.4);
+        }
+
+        tr:hover {
+            background: rgba(255, 222, 0, 0.12);
+        }
+
+        .rank-1 { color: #ffd700; font-weight: 800; font-size: 1.2rem; }
+        .rank-2 { color: #c0c0c0; font-weight: 700; }
+        .rank-3 { color: #cd7f32; font-weight: 700; }
+
+        .score-high { color: #4ade80; font-weight: 700; }
+        .score-mid  { color: #facc15; }
+        .score-low  { color: #f87171; }
+
+        .empty {
+            padding: 40px 20px;
+            text-align: center;
+            color: #aaa;
+            font-size: 1.2rem;
+        }
+
+        footer {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        footer a {
+            text-decoration: none;
+            flex: 1;
+            max-width: 220px;
+        }
+
+        footer button {
+            width: 100%;
+            background: linear-gradient(135deg, #e60000 0%, #a30000 100%);
+            color: #fff;
+            border: 3px solid #ffde00;
+            padding: 14px 18px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 222, 0, 0.45);
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        footer button:hover {
+            background: linear-gradient(135deg, #ff1a1a 0%, #c40000 100%);
+            border-color: #fff;
+            transform: scale(1.03);
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .stat-box {
+            background: rgba(17, 42, 82, 0.7);
+            border: 2px solid #ffde00;
+            border-radius: 14px;
+            padding: 12px 20px;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .stat-box .num {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ffde00;
+        }
+
+        .stat-box .label {
+            font-size: 0.85rem;
+            color: #bbb;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-card">
+        <h1>🏆 Ranking</h1>
+        <p class="subtitle">Puntajes guardados de QuizBomb</p>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="filters">
+            <select id="filtroCategoria" onchange="renderRanking()">
+                <option value="todas">Todas las categorías</option>
+                <option value="Anime">Anime</option>
+                <option value="Cultura General">Cultura General</option>
+                <option value="Deportes">Deportes</option>
+                <option value="Historia">Historia</option>
+                <option value="Literatura">Literatura</option>
+                <option value="Marvel">Marvel</option>
+                <option value="Música">Música</option>
+                <option value="Programación">Programación</option>
+                <option value="Videojuegos">Videojuegos</option>
+            </select>
+            <button type="button" onclick="renderRanking()">Actualizar</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Jugador</th>
+                        <th>Categoría</th>
+                        <th>Puntaje</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody">
+                </tbody>
+            </table>
+            <div class="empty" id="emptyMsg" style="display:none;">
+                Aún no hay puntajes guardados.<br>
+                ¡Completa un quiz y guarda tu resultado!
+            </div>
+        </div>
+
+        <footer>
+            <a href="Quizzes.html"><button type="button">Categorías</button></a>
+            <a href="Menu.html"><button type="button">Inicio</button></a>
+        </footer>
+    </div>
+
+    <script src="js/scores.js"></script>
+    <script>
+        function renderRanking() {
+            const cat = document.getElementById('filtroCategoria').value;
+            const ranking = getRanking(cat === 'todas' ? null : cat, 100);
+            const tbody = document.getElementById('tbody');
+            const empty = document.getElementById('emptyMsg');
+
+            // Stats
+            const all = getScores();
+            const statsEl = document.getElementById('stats');
+            if (all.length === 0) {
+                statsEl.innerHTML = '';
+            } else {
+                const maxScore = Math.max(...all.map(s => s.puntaje));
+                const avg = (all.reduce((a, s) => a + s.puntaje, 0) / all.length).toFixed(1);
+                statsEl.innerHTML = `
+                    <div class="stat-box"><div class="num">${all.length}</div><div class="label">Partidas</div></div>
+                    <div class="stat-box"><div class="num">${maxScore}/20</div><div class="label">Récord</div></div>
+                    <div class="stat-box"><div class="num">${avg}</div><div class="label">Promedio</div></div>
+                `;
+            }
+
+            if (ranking.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+
+            tbody.innerHTML = ranking.map((s, i) => {
+                const rankClass = i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : '';
+                const scoreClass = s.puntaje >= 16 ? 'score-high' : s.puntaje >= 10 ? 'score-mid' : 'score-low';
+                return `
+                    <tr>
+                        <td class="${rankClass}">${i + 1}</td>
+                        <td>${escapeHtml(s.nombre)}</td>
+                        <td>${escapeHtml(s.categoria)}</td>
+                        <td class="${scoreClass}">${s.puntaje} / ${s.maximo || 15}</td>
+                        <td>${formatFecha(s.fecha)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function confirmarBorrar() {
+            if (confirm('¿Seguro que quieres borrar TODOS los puntajes guardados en este navegador?')) {
+                clearScores();
+                renderRanking();
+            }
+        }
+
+        renderRanking();
+    </script>
+</body>
+</html>

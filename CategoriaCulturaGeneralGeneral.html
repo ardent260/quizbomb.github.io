@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura General - QuizBomb</title>
+    <style>
+        body {
+            background: radial-gradient(circle at center, #0b1d3a 0%, #050b14 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        .step-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .step-container.active {
+            display: flex;
+        }
+
+        .quiz-card {
+            background: linear-gradient(135deg, #0b1d3a 0%, #060e1d 100%);
+            border: 5px solid #ffdd00;
+            border-radius: 30px;
+            padding: 35px;
+            width: 90%;
+            max-width: 650px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 222, 0, 0.6);
+            margin-bottom: 30px;
+            box-sizing: border-box;
+        }
+
+        .quiz-card img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid #e60000;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .quiz-card h1 {
+            font-size: 1.8rem;
+            text-align: center;
+            margin: 0;
+            color: #ffffff;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+            padding: 10px;
+        }
+
+        .pyramid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 90%;
+            max-width: 650px;
+        }
+
+        .pyramid-container button:nth-child(3) {
+            grid-column: 1 / -1;
+            width: 60%;
+            justify-self: center;
+        }
+
+        .buttons-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 90%;
+            max-width: 650px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #e60000 0%, #a30000 100%);
+            color: #ffffff;
+            border: 3px solid #ffde00;
+            padding: 18px 25px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 16px;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(255, 221, 0, 0.144);
+            transition: all 0.2s ease-in-out;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #ff1a1a 0%, #c40000 100%);
+            border-color: #ffffff;
+            box-shadow: 0 0 25px rgba(255, 222, 0, 0.9);
+            transform: scale(1.03);
+        }
+
+        form.text-form {
+            width: 90%;
+            max-width: 650px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #0b1d3a 0%, #060e1d 100%);
+            border: 4px solid #ffdd00;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 25px rgba(255, 222, 0, 0.4);
+            box-sizing: border-box;
+        }
+
+        form.text-form label {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffdd00;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        form.text-form input[type="text"] {
+            background: linear-gradient(135deg, #112a52 0%, #0b1d3a 100%);
+            color: #ffffff;
+            border: 3px solid #ffdd00;
+            padding: 15px 20px;
+            border-radius: 14px;
+            font-size: 1.2rem;
+            width: 80%;
+            max-width: 400px;
+            outline: none;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5), 0 0 12px rgba(255, 222, 0, 0.3);
+            text-align: center;
+        }
+
+        form.text-form input[type="text"]:focus {
+            border-color: #ffffff;
+            box-shadow: 0 0 20px rgba(255, 222, 0, 0.8);
+        }
+
+        .crossword-card {
+            background: linear-gradient(135deg, #0b1d3a 0%, #060e1d 100%);
+            border: 5px solid #ffde00;
+            border-radius: 30px;
+            padding: 40px;
+            width: 90%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 222, 0, 0.6);
+            margin-bottom: 30px;
+            box-sizing: border-box;
+        }
+
+        .crossword-title {
+            margin: 0 0 25px 0;
+            color: #ffde00;
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.9), 0 0 12px rgba(255, 222, 0, 0.5);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(10, 42px);
+            grid-template-rows: repeat(9, 42px);
+            gap: 4px;
+            background: #050b14;
+            padding: 18px;
+            border-radius: 20px;
+            border: 3px solid #e60000;
+            margin-bottom: 35px;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        .slot {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #0b1d3a 0%, #112a52 100%);
+            color: #ffffff;
+            border: 2px solid #ffde00;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 8px;
+            outline: none;
+            box-shadow: 0 0 8px rgba(255, 222, 0, 0.3);
+            text-transform: uppercase;
+            box-sizing: border-box;
+        }
+
+        .slot:focus {
+            border-color: #ffffff;
+            background: linear-gradient(135deg, #e60000 0%, #a30000 100%);
+            box-shadow: 0 0 18px rgba(255, 222, 0, 0.9);
+            transform: scale(1.05);
+        }
+
+        .slot-wrapper {
+            position: relative;
+            width: 42px;
+            height: 42px;
+        }
+
+        .num {
+            position: absolute;
+            top: 2px;
+            left: 4px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #ffde00;
+            pointer-events: none;
+            z-index: 2;
+            text-shadow: 0 0 3px #000;
+        }
+
+        #w-h1 { grid-column: 1; grid-row: 2; }
+        #h1-2 { grid-column: 2; grid-row: 2; }
+        #h1-3 { grid-column: 3; grid-row: 2; }
+        #h1-4 { grid-column: 4; grid-row: 2; }
+        #h1-5 { grid-column: 5; grid-row: 2; }
+        #h1-6 { grid-column: 6; grid-row: 2; }
+        #h1-7 { grid-column: 7; grid-row: 2; }
+        #h1-8 { grid-column: 8; grid-row: 2; }
+        #h1-9 { grid-column: 9; grid-row: 2; }
+
+        #w-v2 { grid-column: 4; grid-row: 1; }
+        #v2-3 { grid-column: 4; grid-row: 3; }
+        #v2-4 { grid-column: 4; grid-row: 4; }
+        #v2-5 { grid-column: 4; grid-row: 5; }
+        #v2-6 { grid-column: 4; grid-row: 6; }
+        #v2-7 { grid-column: 4; grid-row: 7; }
+        #v2-8 { grid-column: 4; grid-row: 8; }
+        #v2-9 { grid-column: 4; grid-row: 9; }
+
+        #w-h3 { grid-column: 4; grid-row: 3; }
+        #h3-2 { grid-column: 5; grid-row: 3; }
+        #h3-3 { grid-column: 6; grid-row: 3; }
+        #h3-4 { grid-column: 7; grid-row: 3; }
+        #h3-5 { grid-column: 8; grid-row: 3; }
+
+        #w-h4 { grid-column: 3; grid-row: 4; }
+        #h4-3 { grid-column: 5; grid-row: 4; }
+
+        #w-v5 { grid-column: 8; grid-row: 3; }
+        #v5-2 { grid-column: 8; grid-row: 4; }
+        #v5-3 { grid-column: 8; grid-row: 5; }
+        #v5-4 { grid-column: 8; grid-row: 6; }
+        #v5-5 { grid-column: 8; grid-row: 7; }
+        #v5-6 { grid-column: 8; grid-row: 8; }
+        #v5-7 { grid-column: 8; grid-row: 9; }
+        #v5-8 { grid-column: 8; grid-row: 10; }
+
+        .clues-container {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            gap: 20px;
+            box-sizing: border-box;
+        }
+
+        .clues-column {
+            flex: 1;
+            background: linear-gradient(135deg, #0b1d3a 0%, #060e1d 100%);
+            border: 3px solid #e60000;
+            border-radius: 20px;
+            padding: 20px 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .clues-column h3 {
+            margin-top: 0;
+            color: #ffde00;
+            border-bottom: 2px solid #e60000;
+            padding-bottom: 8px;
+            font-size: 1.15rem;
+        }
+
+        ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        ol li {
+            margin: 10px 0;
+            font-size: 1rem;
+            line-height: 1.4;
+            color: #ffffff;
+        }
+
+        ol li::marker {
+            color: #ffde00;
+            font-weight: bold;
+        }
+
+        .result-card {
+            text-align: center;
+        }
+
+        .result-score {
+            font-size: 1.5rem;
+            color: #ffde00;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 400px;
+            margin-top: 20px;
+        }
+
+        .footer-nav a {
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .footer-nav button {
+            width: 100%;
+            background: linear-gradient(135deg, #0b1d3a 0%, #112a52 100%);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="step-container active" id="step-1">
+        <div class="quiz-card">
+            <img src="Imagenes/cultura general/Oceano.jpg" alt="Océano">
+            <h1>1. ¿Cuál es el océano más grande del planeta?</h1>
+        </div>
+        <div class="pyramid-container">
+            <button type="button" onclick="responderOpcion('mc', 1, 'a')">Atlántico</button>
+            <button type="button" onclick="responderOpcion('mc', 1, 'b')">Pacífico</button>
+            <button type="button" onclick="responderOpcion('mc', 1, 'c')">Índico</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-2">
+        <div class="quiz-card">
+            <img src="Imagenes/cultura general/Atmosfera.jpg" alt="Presión atmosférica">
+            <h1>2. ¿Qué instrumento se utiliza para medir la presión atmosférica?</h1>
+        </div>
+        <div class="pyramid-container">
+            <button type="button" onclick="responderOpcion('mc', 2, 'a')">Barómetro</button>
+            <button type="button" onclick="responderOpcion('mc', 2, 'b')">Termómetro</button>
+            <button type="button" onclick="responderOpcion('mc', 2, 'c')">Anemómetro</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-3">
+        <div class="quiz-card">
+            <img src="Imagenes/cultura general/Kioto.jpg" alt="Ciudad de Kioto">
+            <h1>3. ¿En qué país se encuentra la ciudad de Kioto?</h1>
+        </div>
+        <div class="pyramid-container">
+            <button type="button" onclick="responderOpcion('mc', 3, 'a')">China</button>
+            <button type="button" onclick="responderOpcion('mc', 3, 'b')">Corea del Sur</button>
+            <button type="button" onclick="responderOpcion('mc', 3, 'c')">Japón</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-4">
+        <div class="quiz-card">
+            <img src="Imagenes/cultura general/Oro.jpg" alt="Metal Au">
+            <h1>4. ¿Cuál es el metal cuyo símbolo químico es Au?</h1>
+        </div>
+        <div class="pyramid-container">
+            <button type="button" onclick="responderOpcion('mc', 4, 'a')">Plata</button>
+            <button type="button" onclick="responderOpcion('mc', 4, 'b')">Oro</button>
+            <button type="button" onclick="responderOpcion('mc', 4, 'c')">Cobre</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-5">
+        <div class="quiz-card">
+            <img src="Imagenes/cultura general/Pancreas.jpg" alt="Insulina">
+            <h1>5. ¿Qué órgano del cuerpo humano produce la insulina?</h1>
+        </div>
+        <div class="pyramid-container">
+            <button type="button" onclick="responderOpcion('mc', 5, 'a')">Páncreas</button>
+            <button type="button" onclick="responderOpcion('mc', 5, 'b')">Hígado</button>
+            <button type="button" onclick="responderOpcion('mc', 5, 'c')">Riñones</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-6">
+        <div class="quiz-card">
+            <img src="Imagenes/cultura general/LuzSonido.jpg" alt="Luz y sonido">
+            <h1>1. La luz viaja más rápido que el sonido.</h1>
+        </div>
+        <div class="buttons-container">
+            <button type="button" onclick="responderOpcion('vf', 1, 'V')">Verdadero</button>
+            <button type="button" onclick="responderOpcion('vf', 1, 'F')">Falso</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-7">
+        <div class="quiz-card">
+            <img src="Imagenes/cultura general/Sahara.jpg" alt="Desierto del Sahara">
+            <h1>2. El desierto del Sahara se encuentra en África.</h1>
+        </div>
+        <div class="buttons-container">
+            <button type="button" onclick="responderOpcion('vf', 2, 'V')">Verdadero</button>
+            <button type="button" onclick="responderOpcion('vf', 2, 'F')">Falso</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-8">
+        <div class="quiz-card">
+            <img src="Imagenes/cultura general/Pulpo.jpg" alt="Pulpos">
+            <h1>3. Los pulpos tienen tres corazones.</h1>
+        </div>
+        <div class="buttons-container">
+            <button type="button" onclick="responderOpcion('vf', 3, 'V')">Verdadero</button>
+            <button type="button" onclick="responderOpcion('vf', 3, 'F')">Falso</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-9">
+        <div class="quiz-card">
+            <img src="Imagenes/cultura general/Sidney.jpg" alt="Australia">
+            <h1>4. La capital de Australia es Sídney.</h1>
+        </div>
+        <div class="buttons-container">
+            <button type="button" onclick="responderOpcion('vf', 4, 'V')">Verdadero</button>
+            <button type="button" onclick="responderOpcion('vf', 4, 'F')">Falso</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-10">
+        <div class="quiz-card">
+            <img src="Imagenes/cultura general/AñoLuz.jpg" alt="Año luz">
+            <h1>5. Un año luz mide una unidad de tiempo.</h1>
+        </div>
+        <div class="buttons-container">
+            <button type="button" onclick="responderOpcion('vf', 5, 'V')">Verdadero</button>
+            <button type="button" onclick="responderOpcion('vf', 5, 'F')">Falso</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-11">
+        <div class="quiz-card">
+            <img src="Imagenes/cultura general/Fotosintesis.jpg" alt="Plantas">
+            <h1>1. El proceso por el cual las plantas producen su alimento se llama ______.</h1>
+        </div>
+        <form class="text-form" onsubmit="event.preventDefault(); responderTexto(1, document.getElementById('c1').value);">
+            <label for="c1">Respuesta:</label>
+            <input type="text" id="c1" name="c1" required autocomplete="off">
+            <button type="submit">Siguiente</button>
+        </form>
+    </div>
+
+    <div class="step-container" id="step-12">
+        <div class="quiz-card">
+            <img src="Imagenes/cultura general/Yenes.jpg" alt="Moneda de Japón">
+            <h1>2. La moneda oficial de Japón es el ______.</h1>
+        </div>
+        <form class="text-form" onsubmit="event.preventDefault(); responderTexto(2, document.getElementById('c2').value);">
+            <label for="c2">Respuesta:</label>
+            <input type="text" id="c2" name="c2" required autocomplete="off">
+            <button type="submit">Siguiente</button>
+        </form>
+    </div>
+
+    <div class="step-container" id="step-13">
+        <div class="quiz-card">
+            <img src="Imagenes/cultura general/Relatividad.jpg" alt="Teoría de la relatividad">
+            <h1>3. El científico que formuló la teoría de la relatividad fue Albert ______.</h1>
+        </div>
+        <form class="text-form" onsubmit="event.preventDefault(); responderTexto(3, document.getElementById('c3').value);">
+            <label for="c3">Respuesta:</label>
+            <input type="text" id="c3" name="c3" required autocomplete="off">
+            <button type="submit">Siguiente</button>
+        </form>
+    </div>
+
+    <div class="step-container" id="step-14">
+        <div class="quiz-card">
+            <img src="Imagenes/cultura general/Egipto.jpg" alt="Egipto">
+            <h1>4. El continente donde se encuentra Egipto es ______.</h1>
+        </div>
+        <form class="text-form" onsubmit="event.preventDefault(); responderTexto(4, document.getElementById('c4').value);">
+            <label for="c4">Respuesta:</label>
+            <input type="text" id="c4" name="c4" required autocomplete="off">
+            <button type="submit">Siguiente</button>
+        </form>
+    </div>
+
+    <div class="step-container" id="step-15">
+        <div class="quiz-card">
+            <img src="Imagenes/cultura general/Terremoto.jpg" alt="Terremotos">
+            <h1>5. El instrumento que registra los terremotos se llama ______.</h1>
+        </div>
+        <form class="text-form" onsubmit="event.preventDefault(); responderTexto(5, document.getElementById('c5').value);">
+            <label for="c5">Respuesta:</label>
+            <input type="text" id="c5" name="c5" required autocomplete="off">
+            <button type="submit">Siguiente</button>
+        </form>
+    </div>
+
+    <!-- CRUCIGRAMA -->
+    <div class="step-container" id="step-16">
+        <div>
+            <button type="button" style="margin-top: 30px; width: 100%; max-width: 350px;" onclick="corregirTodo()">Finalizar y Ver Resultados</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-17">
+        <div class="quiz-card result-card">
+            <h1>¡Quiz Completado!</h1>
+            <p class="result-score" id="res-mc"></p>
+            <p class="result-score" id="res-vf"></p>
+            <p class="result-score" id="res-c"></p>
+            <p class="result-score" id="res-cr"></p>
+            <p class="result-score" id="res-total" style="font-size: 1.8rem; border-top: 2px solid #e60000; padding-top: 15px; width: 100%;"></p>
+
+            <div class="footer-nav">
+                <a href="CategoriaCulturaGeneral.html"><button type="button">Volver a Cultura General</button></a>
+                <a href="Quizzes.html"><button type="button">Volver a categorías</button></a>
+                <a href="Menu.html"><button type="button">Volver al inicio</button></a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/scores.js"></script>
+    <script>
+        let pasoActual = 1;
+        let puntosMC = 0;
+        let puntosVF = 0;
+        let puntosC = 0;
+
+        const respMC = { 1: 'b', 2: 'a', 3: 'c', 4: 'b', 5: 'a' };
+        const respVF = { 1: 'V', 2: 'V', 3: 'V', 4: 'F', 5: 'F' };
+        const respC  = { 1: 'fotosintesis', 2: 'yen', 3: 'einstein', 4: 'africa', 5: 'sismografo' };
+
+        function normalizar(texto) {
+            return texto.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function avanzar() {
+            document.getElementById(`step-${pasoActual}`).classList.remove('active');
+            pasoActual++;
+            document.getElementById(`step-${pasoActual}`).classList.add('active');
+        }
+
+        function responderOpcion(tipo, num, valor) {
+            if (tipo === 'mc' && valor === respMC[num]) puntosMC++;
+            if (tipo === 'vf' && valor === respVF[num]) puntosVF++;
+            avanzar();
+        }
+
+        function responderTexto(num, valor) {
+            if (normalizar(valor) === respC[num]) puntosC++;
+            avanzar();
+        }
+
+        function getVal(id) {
+            const el = document.getElementById(id);
+            return el ? normalizar(el.value) : "";
+        }
+
+        function corregirTodo() {
+
+            document.getElementById('res-mc').textContent = `Multiple Choice: ${puntosMC} / 5`;
+            document.getElementById('res-vf').textContent = `Verdadero o Falso: ${puntosVF} / 5`;
+            document.getElementById('res-c').textContent  = `Completar: ${puntosC} / 5`;
+            const total = puntosMC + puntosVF + puntosC;
+            document.getElementById('res-total').textContent = `Puntaje Total: ${total} / 15`;
+
+            // Guardar en la "base de datos" (localStorage + intento de API)
+            if (typeof pedirNombreYGuardar === 'function') {
+                setTimeout(() => pedirNombreYGuardar('Cultura General', total, 15), 400);
+            }
+
+            avanzar();
+        }
+    </script>
+</body>
+</html>

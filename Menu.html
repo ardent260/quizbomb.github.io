@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizBomb</title>
+    <style>
+        body {
+            background: radial-gradient(circle at center, #0b1d3a 0%, #050b14 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .menu-card {
+            background: linear-gradient(135deg, #0b1d3a 0%, #060e1d 100%);
+            border: 5px solid #ffde00;
+            border-radius: 30px;
+            padding: 40px;
+            width: 100%;
+            max-width: 750px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 222, 0, 0.6);
+            box-sizing: border-box;
+        }
+
+        .logo-img {
+            max-width: 380px;
+            width: 100%;
+            height: auto;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+        }
+
+        p {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin-top: 0;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            justify-content: center;
+            margin-bottom: 35px;
+        }
+
+        .buttons-container a {
+            flex: 1;
+            max-width: 250px;
+            text-decoration: none;
+        }
+
+        button {
+            background: linear-gradient(135deg, #e60000 0%, #a30000 100%);
+            color: #ffffff;
+            border: 3px solid #ffde00;
+            padding: 16px 20px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            border-radius: 16px;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(255, 222, 0, 0.5);
+            transition: all 0.2s ease-in-out;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #ff1a1a 0%, #c40000 100%);
+            border-color: #ffffff;
+            box-shadow: 0 0 25px rgba(255, 222, 0, 0.9);
+            transform: scale(1.03);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            width: 100%;
+            margin-top: 10px;
+            padding-top: 25px;
+            border-top: 2px solid rgba(230, 0, 0, 0.5);
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid #ffde00;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+            border-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-card">
+        <img src="Imagenes/QuizBomb.png" alt="QuizBomb Logo" class="logo-img">
+        
+        <p>¡¡Bienvenidos a QuizBomb!!</p>
+        
+        <div class="buttons-container">
+            <!-- Boton para entrar a los quizzes -->
+            <a href="Quizzes.html">
+                <button>Empieza el juego</button>
+            </a>
+            <a href="Ranking.html">
+                <button>Ver Ranking</button>
+            </a>
+        </div>
+
+        <!-- Imagenes de referencia -->
+        <div class="gallery-grid">
+            <img src="Imagenes/Crucigrama.jpg" alt="Crucigrama">
+            <img src="Imagenes/Quiz.jpg" alt="Teclado con Quiz">
+            <img src="Imagenes/Choice.jpeg" alt="Multiple Choice">
+            <img src="Imagenes/Multiple Choice.jpg" alt="Multiple Choice 2">
+        </div>
+    </div>
+</body>
+</html>

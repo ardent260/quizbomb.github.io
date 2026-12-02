@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programación - QuizBomb</title>
+    <style>
+        body {
+            background: radial-gradient(circle at center, #0b1d3a 0%, #050b14 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        .step-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .step-container.active {
+            display: flex;
+        }
+
+        .quiz-card {
+            background: linear-gradient(135deg, #0b1d3a 0%, #060e1d 100%);
+            border: 5px solid #ffdd00;
+            border-radius: 30px;
+            padding: 35px;
+            width: 90%;
+            max-width: 650px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 222, 0, 0.6);
+            margin-bottom: 30px;
+            box-sizing: border-box;
+        }
+
+        .quiz-card img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid #e60000;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .quiz-card h1 {
+            font-size: 1.8rem;
+            text-align: center;
+            margin: 0;
+            color: #ffffff;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+            padding: 10px;
+        }
+
+        .pyramid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 90%;
+            max-width: 650px;
+        }
+
+        .pyramid-container button:nth-child(3) {
+            grid-column: 1 / -1;
+            width: 60%;
+            justify-self: center;
+        }
+
+        .buttons-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 90%;
+            max-width: 650px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #e60000 0%, #a30000 100%);
+            color: #ffffff;
+            border: 3px solid #ffde00;
+            padding: 18px 25px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 16px;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(255, 221, 0, 0.144);
+            transition: all 0.2s ease-in-out;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #ff1a1a 0%, #c40000 100%);
+            border-color: #ffffff;
+            box-shadow: 0 0 25px rgba(255, 222, 0, 0.9);
+            transform: scale(1.03);
+        }
+
+        form.text-form {
+            width: 90%;
+            max-width: 650px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #0b1d3a 0%, #060e1d 100%);
+            border: 4px solid #ffdd00;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 25px rgba(255, 222, 0, 0.4);
+            box-sizing: border-box;
+        }
+
+        form.text-form label {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffdd00;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        form.text-form input[type="text"] {
+            background: linear-gradient(135deg, #112a52 0%, #0b1d3a 100%);
+            color: #ffffff;
+            border: 3px solid #ffdd00;
+            padding: 15px 20px;
+            border-radius: 14px;
+            font-size: 1.2rem;
+            width: 80%;
+            max-width: 400px;
+            outline: none;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5), 0 0 12px rgba(255, 222, 0, 0.3);
+            text-align: center;
+        }
+
+        form.text-form input[type="text"]:focus {
+            border-color: #ffffff;
+            box-shadow: 0 0 20px rgba(255, 222, 0, 0.8);
+        }
+
+        .crossword-card {
+            background: linear-gradient(135deg, #0b1d3a 0%, #060e1d 100%);
+            border: 5px solid #ffde00;
+            border-radius: 30px;
+            padding: 40px;
+            width: 90%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 222, 0, 0.6);
+            margin-bottom: 30px;
+            box-sizing: border-box;
+        }
+
+        .crossword-title {
+            margin: 0 0 25px 0;
+            color: #ffde00;
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.9), 0 0 12px rgba(255, 222, 0, 0.5);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(11, 42px);
+            grid-template-rows: repeat(9, 42px);
+            gap: 4px;
+            background: #050b14;
+            padding: 18px;
+            border-radius: 20px;
+            border: 3px solid #e60000;
+            margin-bottom: 35px;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        .slot {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #0b1d3a 0%, #112a52 100%);
+            color: #ffffff;
+            border: 2px solid #ffdd00;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 8px;
+            outline: none;
+            box-shadow: 0 0 8px rgba(255, 222, 0, 0.3);
+            text-transform: uppercase;
+            box-sizing: border-box;
+        }
+
+        .slot:focus {
+            border-color: #ffffff;
+            background: linear-gradient(135deg, #e60000 0%, #a30000 100%);
+            box-shadow: 0 0 18px rgba(255, 222, 0, 0.9);
+            transform: scale(1.05);
+        }
+
+        .slot-wrapper {
+            position: relative;
+            width: 42px;
+            height: 42px;
+        }
+
+        .num {
+            position: absolute;
+            top: 2px;
+            left: 4px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #ffde00;
+            pointer-events: none;
+            z-index: 2;
+            text-shadow: 0 0 3px #000;
+        }
+
+        /* 1. GIT (Horizontal: fila 2, columnas 2-4) */
+        #w-h1 { grid-column: 2; grid-row: 2; }
+        #h1-2 { grid-column: 3; grid-row: 2; }
+        #h1-3 { grid-column: 4; grid-row: 2; }
+
+        /* 2. CSS (Vertical: columna 7, filas 1-3) -> C(1), S(2), S(3) */
+        #w-v2 { grid-column: 7; grid-row: 1; }
+        #v2-2 { grid-column: 7; grid-row: 2; }
+        #v2-3 { grid-column: 7; grid-row: 3; }
+
+        /* 3. DICCIONARIO (Horizontal: fila 5, columnas 1-11) -> C en col 4 cruza con T? No: D(1) I(2) C(3) C(4) I(5) O(6) N(7) A(8) R(9) I(10) O(11) */
+        #w-h3 { grid-column: 1; grid-row: 5; }
+        #h3-2 { grid-column: 2; grid-row: 5; }
+        #h3-3 { grid-column: 3; grid-row: 5; }
+        #h3-4 { grid-column: 4; grid-row: 5; }
+        #h3-5 { grid-column: 5; grid-row: 5; }
+        #h3-6 { grid-column: 6; grid-row: 5; }
+        #h3-7 { grid-column: 7; grid-row: 5; }
+        #h3-8 { grid-column: 8; grid-row: 5; }
+        #h3-9 { grid-column: 9; grid-row: 5; }
+        #h3-10 { grid-column: 10; grid-row: 5; }
+        #h3-11 { grid-column: 11; grid-row: 5; }
+
+        /* 4. DEPURACION (Horizontal: fila 3, columnas 2-11) -> D(2) E(3) P(4) U(5) R(6) A(7) C(8) I(9) O(10) N(11) */
+        #w-h4 { grid-column: 2; grid-row: 3; }
+        #h4-2 { grid-column: 3; grid-row: 3; }
+        #h4-3 { grid-column: 4; grid-row: 3; }
+        #h4-4 { grid-column: 5; grid-row: 3; }
+        #h4-5 { grid-column: 6; grid-row: 3; }
+        #h4-6 { grid-column: 7; grid-row: 3; }
+        #h4-7 { grid-column: 8; grid-row: 3; }
+        #h4-8 { grid-column: 9; grid-row: 3; }
+        #h4-9 { grid-column: 10; grid-row: 3; }
+        #h4-10 { grid-column: 11; grid-row: 3; }
+
+        /* 5. LET (Vertical: columna 3, filas 3-5) -> L? No, col 3 fila 3 es E de DEPURACION: L(2)? No: fila 2 col 3 es I. 
+           Mejor: columna 9, filas 4-6 -> L(4), E(5), T(6) o columna 4 filas 4-6 -> L(4), E(5), T(6) */
+        #w-v5 { grid-column: 9; grid-row: 4; }
+        #v5-2 { grid-column: 9; grid-row: 5; }
+        #v5-3 { grid-column: 9; grid-row: 6; }
+
+        .clues-container {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            gap: 20px;
+            box-sizing: border-box;
+        }
+
+        .clues-column {
+            flex: 1;
+            background: linear-gradient(135deg, #0b1d3a 0%, #060e1d 100%);
+            border: 3px solid #e60000;
+            border-radius: 20px;
+            padding: 20px 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .clues-column h3 {
+            margin-top: 0;
+            color: #ffde00;
+            border-bottom: 2px solid #e60000;
+            padding-bottom: 8px;
+            font-size: 1.15rem;
+        }
+
+        ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        ol li {
+            margin: 10px 0;
+            font-size: 1rem;
+            line-height: 1.4;
+            color: #ffffff;
+        }
+
+        ol li::marker {
+            color: #ffde00;
+            font-weight: bold;
+        }
+
+        .result-card {
+            text-align: center;
+        }
+
+        .result-score {
+            font-size: 1.5rem;
+            color: #ffde00;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 400px;
+            margin-top: 20px;
+        }
+
+        .footer-nav a {
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .footer-nav button {
+            width: 100%;
+            background: linear-gradient(135deg, #0b1d3a 0%, #112a52 100%);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MULTIPLE CHOICE -->
+    <div class="step-container active" id="step-1">
+        <div class="quiz-card">
+            <img src="Imagenes/programacion/mc1.jpg" alt="HTML">
+            <h1>1. ¿Qué lenguaje se utiliza principalmente para estructurar el contenido de una página web?</h1>
+        </div>
+        <div class="pyramid-container">
+            <button type="button" onclick="responderOpcion('mc', 1, 'a')">HTML</button>
+            <button type="button" onclick="responderOpcion('mc', 1, 'b')">CSS</button>
+            <button type="button" onclick="responderOpcion('mc', 1, 'c')">SQL</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-2">
+        <div class="quiz-card">
+            <img src="Imagenes/programacion/mc2.jpg" alt="Bucle">
+            <h1>2. ¿Qué estructura permite repetir un bloque de instrucciones mientras se cumple una condición?</h1>
+        </div>
+        <div class="pyramid-container">
+            <button type="button" onclick="responderOpcion('mc', 2, 'a')">Variable</button>
+            <button type="button" onclick="responderOpcion('mc', 2, 'b')">Bucle</button>
+            <button type="button" onclick="responderOpcion('mc', 2, 'c')">Función</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-3">
+        <div class="quiz-card">
+            <img src="Imagenes/programacion/mc3.jpg" alt="CSS">
+            <h1>3. ¿Qué significa CSS?</h1>
+        </div>
+        <div class="pyramid-container">
+            <button type="button" onclick="responderOpcion('mc', 3, 'a')">Computer Style System</button>
+            <button type="button" onclick="responderOpcion('mc', 3, 'b')">Cascading Style Sheets</button>
+            <button type="button" onclick="responderOpcion('mc', 3, 'c')">Creative Script Syntax</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-4">
+        <div class="quiz-card">
+            <img src="Imagenes/programacion/mc4.jpg" alt="Boolean">
+            <h1>4. ¿Cuál de estos tipos de datos representa verdadero o falso?</h1>
+        </div>
+        <div class="pyramid-container">
+            <button type="button" onclick="responderOpcion('mc', 4, 'a')">String</button>
+            <button type="button" onclick="responderOpcion('mc', 4, 'b')">Integer</button>
+            <button type="button" onclick="responderOpcion('mc', 4, 'c')">Boolean</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-5">
+        <div class="quiz-card">
+            <img src="Imagenes/programacion/mc5.jpg" alt="JavaScript">
+            <h1>5. ¿Qué lenguaje se ejecuta habitualmente en el navegador para agregar interactividad a una web?</h1>
+        </div>
+        <div class="pyramid-container">
+            <button type="button" onclick="responderOpcion('mc', 5, 'a')">JavaScript</button>
+            <button type="button" onclick="responderOpcion('mc', 5, 'b')">C</button>
+            <button type="button" onclick="responderOpcion('mc', 5, 'c')">PHP</button>
+        </div>
+    </div>
+
+    <!-- VERDADERO O FALSO -->
+    <div class="step-container" id="step-6">
+        <div class="quiz-card">
+            <img src="Imagenes/programacion/vf1.jpg" alt="Variable">
+            <h1>1. En programación, una variable permite almacenar un valor.</h1>
+        </div>
+        <div class="buttons-container">
+            <button type="button" onclick="responderOpcion('vf', 1, 'V')">Verdadero</button>
+            <button type="button" onclick="responderOpcion('vf', 1, 'F')">Falso</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-7">
+        <div class="quiz-card">
+            <img src="Imagenes/programacion/vf2.jpg" alt="HTML POO">
+            <h1>2. HTML es un lenguaje de programación orientado a objetos.</h1>
+        </div>
+        <div class="buttons-container">
+            <button type="button" onclick="responderOpcion('vf', 2, 'V')">Verdadero</button>
+            <button type="button" onclick="responderOpcion('vf', 2, 'F')">Falso</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-8">
+        <div class="quiz-card">
+            <img src="Imagenes/programacion/vf3.jpg" alt="Array">
+            <h1>3. Un array puede almacenar varios elementos.</h1>
+        </div>
+        <div class="buttons-container">
+            <button type="button" onclick="responderOpcion('vf', 3, 'V')">Verdadero</button>
+            <button type="button" onclick="responderOpcion('vf', 3, 'F')">Falso</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-9">
+        <div class="quiz-card">
+            <img src="Imagenes/programacion/vf4.jpg" alt="Comentario">
+            <h1>4. Un comentario se ejecuta como una instrucción normal del programa.</h1>
+        </div>
+        <div class="buttons-container">
+            <button type="button" onclick="responderOpcion('vf', 4, 'V')">Verdadero</button>
+            <button type="button" onclick="responderOpcion('vf', 4, 'F')">Falso</button>
+        </div>
+    </div>
+
+    <div class="step-container" id="step-10">
+        <div class="quiz-card">
+            <img src="Imagenes/programacion/vf5.jpg" alt="Python">
+            <h1>5. Python utiliza indentación para definir bloques de código.</h1>
+        </div>
+        <div class="buttons-container">
+            <button type="button" onclick="responderOpcion('vf', 5, 'V')">Verdadero</button>
+            <button type="button" onclick="responderOpcion('vf', 5, 'F')">Falso</button>
+        </div>
+    </div>
+
+    <!-- COMPLETAR -->
+    <div class="step-container" id="step-11">
+        <div class="quiz-card">
+            <img src="Imagenes/programacion/c1.jpg" alt="Asignación">
+            <h1>1. El símbolo habitual para asignar un valor en JavaScript es el signo ______.</h1>
+        </div>
+        <form class="text-form" onsubmit="event.preventDefault(); responderTexto(1, document.getElementById('c1').value);">
+            <label for="c1">Respuesta:</label>
+            <input type="text" id="c1" name="c1" required autocomplete="off">
+            <button type="submit">Siguiente</button>
+        </form>
+    </div>
+
+    <div class="step-container" id="step-12">
+        <div class="quiz-card">
+            <img src="Imagenes/programacion/c2.jpg" alt="Parámetros">
+            <h1>2. Una función puede recibir datos llamados ______.</h1>
+        </div>
+        <form class="text-form" onsubmit="event.preventDefault(); responderTexto(2, document.getElementById('c2').value);">
+            <label for="c2">Respuesta:</label>
+            <input type="text" id="c2" name="c2" required autocomplete="off">
+            <button type="submit">Siguiente</button>
+        </form>
+    </div>
+
+    <div class="step-container" id="step-13">
+        <div class="quiz-card">
+            <img src="Imagenes/programacion/c3.jpg" alt="SQL">
+            <h1>3. El lenguaje utilizado para consultar bases de datos relacionales es ______.</h1>
+        </div>
+        <form class="text-form" onsubmit="event.preventDefault(); responderTexto(3, document.getElementById('c3').value);">
+            <label for="c3">Respuesta:</label>
+            <input type="text" id="c3" name="c3" required autocomplete="off">
+            <button type="submit">Siguiente</button>
+        </form>
+    </div>
+
+    <div class="step-container" id="step-14">
+        <div class="quiz-card">
+            <img src="Imagenes/programacion/c4.jpg" alt="Enlace HTML">
+            <h1>4. En HTML, el elemento para crear un enlace es la etiqueta ______.</h1>
+        </div>
+        <form class="text-form" onsubmit="event.preventDefault(); responderTexto(4, document.getElementById('c4').value);">
+            <label for="c4">Respuesta:</label>
+            <input type="text" id="c4" name="c4" required autocomplete="off">
+            <button type="submit">Siguiente</button>
+        </form>
+    </div>
+
+    <div class="step-container" id="step-15">
+        <div class="quiz-card">
+            <img src="Imagenes/programacion/c5.jpg" alt="Runtime error">
+            <h1>5. El error que ocurre mientras se ejecuta un programa se denomina error de ______.</h1>
+        </div>
+        <form class="text-form" onsubmit="event.preventDefault(); responderTexto(5, document.getElementById('c5').value);">
+            <label for="c5">Respuesta:</label>
+            <input type="text" id="c5" name="c5" required autocomplete="off">
+            <button type="submit">Siguiente</button>
+        </form>
+    </div>
+
+    <!-- CRUCIGRAMA -->
+    <div class="step-container" id="step-16">
+        <div class="crossword-card">
+           
+
+            <button type="button" style="margin-top: 30px; width: 100%; max-width: 350px;" onclick="corregirTodo()">Finalizar y Ver Resultados</button>
+        </div>
+    </div>
+
+    <!-- RESULTADOS -->
+    <div class="step-container" id="step-17">
+        <div class="quiz-card result-card">
+            <h1>¡Quiz Completado!</h1>
+            <p class="result-score" id="res-mc"></p>
+            <p class="result-score" id="res-vf"></p>
+            <p class="result-score" id="res-c"></p>
+            <p class="result-score" id="res-cr"></p>
+            <p class="result-score" id="res-total" style="font-size: 1.8rem; border-top: 2px solid #e60000; padding-top: 15px; width: 100%;"></p>
+
+            <div class="footer-nav">
+                <a href="CategoriaProgramacion.html"><button type="button">Volver a Programacion</button></a>
+                <a href="Quizzes.html"><button type="button">Volver a categorías</button></a>
+                <a href="Menu.html"><button type="button">Volver al inicio</button></a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/scores.js"></script>
+    <script>
+        let pasoActual = 1;
+        let puntosMC = 0;
+        let puntosVF = 0;
+        let puntosC = 0;
+
+        const respMC = { 1: 'a', 2: 'b', 3: 'b', 4: 'c', 5: 'a' };
+        const respVF = { 1: 'V', 2: 'F', 3: 'V', 4: 'F', 5: 'V' };
+        const respC  = { 1: '=', 2: 'parametros', 3: 'sql', 4: 'a', 5: 'runtime' };
+
+        function normalizar(texto) {
+            return texto.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function avanzar() {
+            document.getElementById(`step-${pasoActual}`).classList.remove('active');
+            pasoActual++;
+            document.getElementById(`step-${pasoActual}`).classList.add('active');
+        }
+
+        function responderOpcion(tipo, num, valor) {
+            if (tipo === 'mc' && valor === respMC[num]) puntosMC++;
+            if (tipo === 'vf' && valor === respVF[num]) puntosVF++;
+            avanzar();
+        }
+
+        function responderTexto(num, valor) {
+            if (normalizar(valor) === respC[num]) puntosC++;
+            avanzar();
+        }
+
+        function getVal(id) {
+            const el = document.getElementById(id);
+            return el ? normalizar(el.value) : "";
+        }
+
+        function corregirTodo() {
+
+            document.getElementById('res-mc').textContent = `Multiple Choice: ${puntosMC} / 5`;
+            document.getElementById('res-vf').textContent = `Verdadero o Falso: ${puntosVF} / 5`;
+            document.getElementById('res-c').textContent  = `Completar: ${puntosC} / 5`;
+            const total = puntosMC + puntosVF + puntosC;
+            document.getElementById('res-total').textContent = `Puntaje Total: ${total} / 15`;
+
+            // Guardar en la "base de datos" (localStorage + intento de API)
+            if (typeof pedirNombreYGuardar === 'function') {
+                setTimeout(() => pedirNombreYGuardar('Programación', total, 15), 400);
+            }
+
+            avanzar();
+        }
+    </script>
+</body>
+</html>

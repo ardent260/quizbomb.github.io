@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categoria Cultura General</title>
+    <style>
+        body {
+            background: radial-gradient(circle at center, #0b1d3a 0%, #050b14 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            box-sizing: border-box;
+            gap: 25px;
+        }
+
+        a {
+            text-decoration: none;
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            justify-content: center;
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #0b1d3a 0%, #112a52 100%);
+            color: #ffffff;
+            border: 3px solid #ffde00;
+            padding: 18px 25px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 16px;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(255, 221, 0, 0.144);
+            transition: all 0.2s ease-in-out;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #ff1a1a 0%, #c40000 100%);
+            border-color: #ffffff;
+            box-shadow: 0 0 25px rgba(255, 222, 0, 0.9);
+            transform: scale(1.03);
+        }
+
+        a[href="CategoriaCulturaGeneralGeneral.html"] button {
+            background: linear-gradient(135deg, #e60000 0%, #a30000 100%);
+            border: 4px solid #ffde00;
+            font-size: 1.6rem;
+            padding: 22px 30px;
+            box-shadow: 0 0 30px rgba(255, 222, 0, 0.6), inset 0 0 15px rgba(255, 255, 255, 0.3);
+            animation: pulse-attention 2s infinite;
+        }
+
+        a[href="CategoriaCulturaGeneralGeneral.html"] button:hover {
+            background: linear-gradient(135deg, #ff1a1a 0%, #e60000 100%);
+            transform: scale(1.06);
+            box-shadow: 0 0 40px rgba(255, 222, 0, 0.9);
+        }
+
+        footer {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 400px;
+            margin-top: 15px;
+            align-items: center;
+        }
+
+        @keyframes pulse-attention {
+            0% {
+                box-shadow: 0 0 20px rgba(255, 222, 0, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 35px rgba(255, 222, 0, 0.9), 0 0 10px rgba(230, 0, 0, 0.8);
+            }
+            100% {
+                box-shadow: 0 0 20px rgba(255, 222, 0, 0.5);
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="CategoriaCulturaGeneralGeneral.html">
+        <button>General</button>
+    </a>
+    <footer>
+        <a href="Quizzes.html">
+        <button>Volver atras</button>
+        </a>
+        <a href="Menu.html">
+        <button>Volver al inicio</button>
+        </a>
+    </footer>
+</body>
+</html>

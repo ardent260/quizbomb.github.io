@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu de Quizzes</title>
+    <style>
+        body {
+            background: radial-gradient(circle at center, #0b1d3a 0%, #050b14 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .menu-card {
+            background: linear-gradient(135deg, #0b1d3a 0%, #060e1d 100%);
+            border: 5px solid #ffde00;
+            border-radius: 30px;
+            padding: 40px;
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 222, 0, 0.6);
+            box-sizing: border-box;
+        }
+
+        .logo-img {
+            max-width: 320px;
+            width: 100%;
+            height: auto;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+        }
+
+        h2 {
+            margin: 0 0 25px 0;
+            color: #ffffff;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #e60000;
+            padding-bottom: 8px;
+            width: 100%;
+            text-align: center;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        ul li a {
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #0b1d3a 0%, #112a52 100%);
+            border: 3px solid #ffde00;
+            border-radius: 20px;
+            text-decoration: none;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+            transition: all 0.2s ease-in-out;
+        }
+
+        ul li a:hover {
+            border-color: #ffffff;
+            box-shadow: 0 0 20px rgba(255, 222, 0, 0.8);
+            transform: scale(1.03);
+        }
+
+        .cat-banner {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-bottom: 3px solid #e60000;
+            display: block;
+        }
+
+        .cat-title {
+            padding: 14px 10px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        footer {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+            border-top: 2px solid rgba(230, 0, 0, 0.5);
+        }
+
+        footer a {
+            text-decoration: none;
+            width: 100%;
+            max-width: 250px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #e60000 0%, #a30000 100%);
+            color: #ffffff;
+            border: 3px solid #ffde00;
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 222, 0, 0.5);
+            transition: all 0.2s ease-in-out;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #ff1a1a 0%, #c40000 100%);
+            border-color: #ffffff;
+            box-shadow: 0 0 22px rgba(255, 222, 0, 0.9);
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-card">
+        <!-- Logo de QuizBomb -->
+        <img src="Imagenes/QuizBomb.png" alt="QuizBomb Logo" class="logo-img">
+        
+        <h2>Categorías</h2>
+        
+        <ul>
+            <li>
+                <a href="CategoriaAnime.html">
+                    <img src="Imagenes/Frieren.jpg" alt="Anime" class="cat-banner">
+                    <span class="cat-title">Anime</span>
+                </a>
+            </li>
+            <li>
+                <a href="CategoriaHistoria.html">
+                    <img src="Imagenes/Historia.jpg" alt="Historia" class="cat-banner">
+                    <span class="cat-title">Historia</span>
+                </a>
+            </li>
+            <li>
+                <a href="CategoriaDeportes.html">
+                    <img src="Imagenes/Deportes.jpg" alt="Deportes" class="cat-banner">
+                    <span class="cat-title">Deportes</span>
+                </a>
+            </li>
+            <li>
+                <a href="CategoriaLiteratura.html">
+                    <img src="Imagenes/Literatura.jpg" alt="Literatura" class="cat-banner">
+                    <span class="cat-title">Literatura</span>
+                </a>
+            </li>
+            <li>
+                <a href="CategoriaCulturaGeneral.html">
+                    <img src="Imagenes/Cultura.jpg" alt="Cultura General" class="cat-banner">
+                    <span class="cat-title">Cultura General</span>
+                </a>
+            </li>
+            <li>
+                <a href="CategoriaProgramacion.html">
+                    <img src="Imagenes/Programacion.jpg" alt="Programación" class="cat-banner">
+                    <span class="cat-title">Programación</span>
+                </a>
+            </li>
+            <li>
+                <a href="CategoriaMusica.html">
+                    <img src="Imagenes/Musica.jpg" alt="Música" class="cat-banner">
+                    <span class="cat-title">Música</span>
+                </a>
+            </li>
+            <li>
+                <a href="CategoriaVideojuegos.html">
+                    <img src="Imagenes/Videojuegos.jpg" alt="Videojuegos" class="cat-banner">
+                    <span class="cat-title">Videojuegos</span>
+                </a>
+            </li>
+            <li>
+                <a href="CategoriaMarvel.html">
+                    <img src="Imagenes/Marvel.jpg" alt="Marvel" class="cat-banner">
+                    <span class="cat-title">Marvel</span>
+                </a>
+            </li>
+        </ul>
+        
+                <footer>
+            <a href="Ranking.html">
+                <button>Ver Ranking</button>
+            </a>
+            <a href="Menu.html">
+                <button>Volver al inicio</button>
+            </a>
+        </footer>
+    </div>
+</body>
+</html>
